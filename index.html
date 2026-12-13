@@ -36,11 +36,16 @@
 
     <section id="products">
         <h2>Featured Products</h2>
-        <input
-    type="text"
-    id="productSearch"
-    placeholder="Search for products..."
-    onkeyup="searchProducts()"
+        <form onsubmit="event.preventDefault(); searchProducts();">
+    <input
+        type="search"
+        id="productSearch"
+        placeholder="Search for products..."
+        enterkeyhint="search"
+        autocomplete="off"
+        oninput="searchProducts()"
+    >
+        </form>
 >
         <div class="product-container">
         <div class="product">
