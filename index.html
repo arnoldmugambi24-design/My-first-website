@@ -115,7 +115,9 @@ function searchProducts() {
     </script>
     <script>
 function searchProducts() {
-    let input = document.getElementById("productSearch").value.toLowerCase();
+    let input = document.getElementById("productSearch")
+        .value.toLowerCase().trim();
+
     let products = document.querySelectorAll(".product");
 
     products.forEach(function(product) {
