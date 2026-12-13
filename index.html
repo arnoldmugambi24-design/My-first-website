@@ -164,7 +164,9 @@ function addToCart(name, price, image) {
     }
 
     localStorage.setItem("arnoldCart", JSON.stringify(cart));
-
+    
+    updateCartBadge();
+    
     alert(name + " added to your cart!");
 }
     </script>
@@ -218,6 +220,21 @@ function addToCart(name, price, image) {
         <small>Home</small>
     </a>
 </nav>
+    
+<script>
+function updateCartBadge() {
+    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+
+    let totalItems = cart.reduce(function(total, item) {
+        return total + item.quantity;
+    }, 0);
+
+    document.getElementById("cartBadge").textContent = totalItems;
+}
+
+updateCartBadge();
+            </script>
+    
 </body>
         </html>
     
