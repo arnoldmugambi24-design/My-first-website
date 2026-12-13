@@ -240,3 +240,54 @@ footer {
 .buy-button {
     cursor: pointer;
     }
+/* Kilimall-style bottom navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #222126;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+}
+
+.bottom-nav a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex: 1;
+    height: 100%;
+}
+
+.bottom-nav a span {
+    font-size: 25px;
+}
+
+.bottom-nav a small {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.bottom-nav .cart-nav b {
+    position: absolute;
+    top: 7px;
+    right: 20%;
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 10px;
+}
+
+body {
+    padding-bottom: 85px;
+    }
+    
