@@ -205,3 +205,38 @@ footer {
     color: #123b70;
     text-decoration: none;
 }
+.cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cart-item img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cart-item button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #123b70;
+    color: white;
+}
+
+.cart-item button:last-child {
+    background: #d9534f;
+}
+
+.buy-button {
+    cursor: pointer;
+    }
