@@ -139,3 +139,32 @@ footer {
     justify-content: center;
     gap: 20px;
 }
+/* Professional product search box */
+
+#productSearch {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: 55px;
+    margin: 25px auto;
+    padding: 15px 22px;
+    font-size: 17px;
+    font-family: Arial, sans-serif;
+    border: 2px solid #dce3ec;
+    border-radius: 30px;
+    background-color: #f8fafc;
+    color: #333;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+#productSearch:focus {
+    border-color: #123b70;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(18, 59, 112, 0.18);
+}
+
+#productSearch::placeholder {
+    color: #888;
+    }
