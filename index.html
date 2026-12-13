@@ -113,6 +113,22 @@ function searchProducts() {
     });
 }
     </script>
+    <script>
+function searchProducts() {
+    let input = document.getElementById("productSearch").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+        let name = product.innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            product.style.display = "";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+        </script>
 </body>
         </html>
     
