@@ -168,3 +168,40 @@ footer {
 #productSearch::placeholder {
     color: #888;
     }
+/* Shopping Cart Page */
+.cart-page {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.cart-page h2 {
+    color: #222;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 12px;
+}
+
+.cart-summary {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.cart-summary button {
+    width: 100%;
+    padding: 15px;
+    background: #ccc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.cart-page a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #123b70;
+    text-decoration: none;
+}
