@@ -36,6 +36,12 @@
 
     <section id="products">
         <h2>Featured Products</h2>
+        <input
+    type="text"
+    id="productSearch"
+    placeholder="Search for products..."
+    onkeyup="searchProducts()"
+>
         <div class="product-container">
         <div class="product">
     <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
@@ -91,7 +97,22 @@
     <p>&copy; 2026 Arnold's Deals</p>
     <p>Product purchases will be completed on Kilimall.</p>
 </footer>
+<script>
+function searchProducts() {
+    let input = document.getElementById("productSearch").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
 
+    products.forEach(function(product) {
+        let name = product.innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            product.style.display = "";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+    </script>
 </body>
         </html>
     
