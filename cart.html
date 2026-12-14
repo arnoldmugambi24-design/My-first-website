@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +47,10 @@
     </a>
 
     <a href="cart.html" class="active">
-        <span>🛒</span>
+        <span class="cart-icon-wrap">
+            <span>🛒</span>
+            <span class="cart-count" id="cartCount" hidden>0</span>
+        </span>
         <small>Cart</small>
     </a>
 
@@ -56,14 +58,16 @@
         <span>💬</span>
         <small>Messages</small>
     </a>
-    </nav>
-    
+</nav>
+
+<script src="app.js"></script>
+
 <script>
 function displayCart() {
     let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
     let cartItems = document.getElementById("cartItems");
-
     let subtotal = 0;
+
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
@@ -71,11 +75,11 @@ function displayCart() {
     }
 
     cart.forEach((item, index) => {
-        subtotal += item.price * item.quantity;
+        subtotal += Number(item.price) * Number(item.quantity);
 
         cartItems.innerHTML += `
             <div class="cart-item">
-                <img src="${item.image}" width="90" alt="">
+                <img src="${item.image}" width="90" alt="${item.name}">
                 <h3>${item.name}</h3>
                 <p>KSh ${item.price}</p>
                 <p>Quantity: ${item.quantity}</p>
@@ -87,14 +91,18 @@ function displayCart() {
     });
 
     document.getElementById("cartSubtotal").textContent =
-        "KSh " + subtotal;
+        "KSh " + subtotal.toLocaleString("en-KE");
 
     document.getElementById("cartTotal").textContent =
-        "KSh " + subtotal;
+        "KSh " + subtotal.toLocaleString("en-KE");
+
+    updateCartCount();
 }
 
 function changeQuantity(index, amount) {
     let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+
+    if (!cart[index]) return;
 
     cart[index].quantity += amount;
 
@@ -108,7 +116,9 @@ function changeQuantity(index, amount) {
 
 function removeItem(index) {
     let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+
     cart.splice(index, 1);
+
     localStorage.setItem("arnoldCart", JSON.stringify(cart));
     displayCart();
 }
@@ -117,4 +127,5 @@ displayCart();
 </script>
 
 </body>
-</html>
+            </html>
+    
