@@ -31,6 +31,33 @@
     <a href="index.html">← Continue Shopping</a>
 </main>
 
+<nav class="bottom-nav">
+    <a href="index.html">
+        <span>🏠</span>
+        <small>Home</small>
+    </a>
+
+    <a href="index.html#categories">
+        <span>▦</span>
+        <small>Categories</small>
+    </a>
+
+    <a href="index.html#products">
+        <span>🛍️</span>
+        <small>Shop</small>
+    </a>
+
+    <a href="cart.html" class="active">
+        <span>🛒</span>
+        <small>Cart</small>
+    </a>
+
+    <a href="messages.html">
+        <span>💬</span>
+        <small>Messages</small>
+    </a>
+    </nav>
+    
 <script>
 function displayCart() {
     let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
