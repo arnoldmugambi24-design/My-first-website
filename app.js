@@ -1,4 +1,3 @@
-
 /* =====================================
    ARNOLD'S DEALS — SHARED JAVASCRIPT
 ===================================== */
@@ -8,62 +7,42 @@
 
     const CART_KEY = "arnoldCart";
 
-    /* READ SAVED CART */
-
     function getCart() {
         try {
             const savedCart = localStorage.getItem(CART_KEY);
-            const cart = JSON.parse(savedCart || "[]");
+            const parsed = JSON.parse(savedCart || "[]");
 
-            return Array.isArray(cart) ? cart : [];
+            if (!Array.isArray(parsed)) return [];
+
+            return parsed.filter(function (item) {
+                return item &&
+                    typeof item.name === "string" &&
+                    Number.isFinite(Number(item.price)) &&
+                    Number(item.price) >= 0 &&
+                    Number.isFinite(Number(item.quantity)) &&
+                    Number(item.quantity) > 0;
+            });
         } catch (error) {
             console.error("Could not read shopping cart:", error);
             return [];
         }
     }
 
-    /* SAVE CART */
-
-    function saveCart(cart) {
-        try {
-            localStorage.setItem(CART_KEY, JSON.stringify(cart));
-            updateCartCount();
-            return true;
-        } catch (error) {
-            console.error("Could not save shopping cart:", error);
-            showMessage("Unable to save your cart. Please try again.");
-            return false;
-        }
-    }
-
-    /* UPDATE CART COUNTER */
-
     function updateCartCount() {
-        const cart = getCart();
-
-        const totalItems = cart.reduce(function (total, item) {
-            const quantity = Number(item.quantity);
-
-            return total + (
-                Number.isFinite(quantity) && quantity > 0
-                    ? quantity
-                    : 1
-            );
+        const totalItems = getCart().reduce(function (total, item) {
+            return total + Number(item.quantity);
         }, 0);
 
-        const counters = document.querySelectorAll(
+        document.querySelectorAll(
             ".cart-count, #cartCount, #cart-count, [data-cart-count]"
-        );
-
-        counters.forEach(function (counter) {
+        ).forEach(function (counter) {
             counter.textContent = totalItems;
             counter.hidden = totalItems === 0;
+            counter.setAttribute("aria-label", totalItems + " items in cart");
         });
 
         return totalItems;
     }
-
-    /* DISPLAY FEEDBACK */
 
     let messageTimer;
 
@@ -75,64 +54,50 @@
             notification.id = "site-message";
             notification.setAttribute("role", "status");
             notification.setAttribute("aria-live", "polite");
-
-            notification.style.cssText = `
-                position: fixed;
-                top: 15px;
-                left: 10px;
-                right: 10px;
-                z-index: 2000;
-                padding: 14px;
-                background: #146c43;
-                color: white;
-                text-align: center;
-                border-radius: 10px;
-                font-weight: bold;
-                box-shadow: 0 3px 12px rgba(0,0,0,0.2);
-            `;
-
+            notification.style.cssText =
+                "position:fixed;top:15px;left:10px;right:10px;z-index:2000;" +
+                "padding:14px;background:#173f8a;color:white;text-align:center;" +
+                "border-radius:10px;font-weight:bold;box-shadow:0 3px 12px rgba(0,0,0,.2)";
             document.body.appendChild(notification);
         }
 
         notification.textContent = message;
         notification.hidden = false;
-
         clearTimeout(messageTimer);
-
         messageTimer = setTimeout(function () {
             notification.hidden = true;
         }, 2500);
     }
 
-    /* ADD PRODUCT TO CART */
+    function saveCart(cart) {
+        try {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            updateCartCount();
+            return true;
+        } catch (error) {
+            console.error("Could not save shopping cart:", error);
+            showMessage("Your cart could not be saved. Please try again.");
+            return false;
+        }
+    }
 
     function addToCart(name, price, image) {
         const productName = String(name || "").trim();
         const productPrice = Number(price);
 
-        if (!productName || !Number.isFinite(productPrice) || productPrice < 0) {
-            showMessage("Product information is invalid.");
+        if (!productName || !Number.isFinite(productPrice) || productPrice <= 0) {
+            showMessage("This product cannot be added because its details are incomplete.");
             return;
         }
 
-        let imageUrl = "";
-
-        if (typeof image === "string") {
-            imageUrl = image;
-        } else if (image && typeof image.src === "string") {
-            imageUrl = image.src;
-        }
-
+        const imageUrl = typeof image === "string" ? image : "";
         const cart = getCart();
-
-        const existingProduct = cart.find(function (item) {
-            return String(item.name || "").toLowerCase() ===
-                productName.toLowerCase();
+        const existing = cart.find(function (item) {
+            return item.name.toLowerCase() === productName.toLowerCase();
         });
 
-        if (existingProduct) {
-            existingProduct.quantity =
-                (Number(existingProduct.quantity) || 1) + 1;
+        if (existing) {
+            existing.quantity = Number(existing.quantity) + 1;
         } else {
             cart.push({
                 name: productName,
@@ -143,79 +108,67 @@
         }
 
         if (saveCart(cart)) {
-            showMessage(productName + " added to your cart!");
+            showMessage(productName + " added to your cart.");
         }
     }
-
-    /* SEARCH PRODUCTS */
 
     function searchProducts() {
         const searchBox = document.getElementById("productSearch");
+        if (!searchBox) return 0;
 
-        if (!searchBox) {
-            return;
-        }
-
-        const searchTerm = searchBox.value
-            .trim()
-            .toLowerCase();
-
+        const term = searchBox.value.trim().toLowerCase();
         const products = document.querySelectorAll(
             ".product-card, .product-item, [data-product-card]"
         );
-
-        let visibleProducts = 0;
+        let visible = 0;
 
         products.forEach(function (product) {
-            const productName = product.dataset.name || "";
-            const productCategory = product.dataset.category || "";
-
-            const searchableText = (
+            const searchable = (
                 product.textContent + " " +
-                productName + " " +
-                productCategory
+                (product.dataset.name || "") + " " +
+                (product.dataset.category || "")
             ).toLowerCase();
 
-            const matches = searchableText.includes(searchTerm);
-
-            product.style.display = matches ? "" : "none";
-
-            if (matches) {
-                visibleProducts++;
-            }
+            const matches = searchable.includes(term);
+            product.hidden = !matches;
+            if (matches) visible++;
         });
 
-        return visibleProducts;
-    }
+        const message = document.getElementById("searchMessage");
+        if (message) {
+            if (!term) {
+                message.textContent = "";
+            } else if (visible === 0) {
+                message.textContent = "No matching products found. Try another search.";
+            } else {
+                message.textContent = visible + (visible === 1
+                    ? " matching listing found."
+                    : " matching listings found.");
+            }
+        }
 
-    /* INITIALIZE WEBSITE FEATURES */
+        return visible;
+    }
 
     function initializeWebsite() {
         updateCartCount();
 
         const searchBox = document.getElementById("productSearch");
-
         if (searchBox) {
             searchBox.addEventListener("input", searchProducts);
         }
     }
-
-    /* MAKE FUNCTIONS AVAILABLE TO HTML PAGES */
 
     window.getArnoldCart = getCart;
     window.saveArnoldCart = saveCart;
     window.updateCartCount = updateCartCount;
     window.addToCart = addToCart;
     window.searchProducts = searchProducts;
-    
+    window.showArnoldMessage = showMessage;
+
     if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initializeWebsite
-        );
+        document.addEventListener("DOMContentLoaded", initializeWebsite);
     } else {
         initializeWebsite();
     }
-
 })();
- 
