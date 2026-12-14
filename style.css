@@ -864,3 +864,12 @@ input:focus-visible {
     outline-offset: 3px;
            }
        
+
+
+/* BRAND LOGO */
+header .brand-logo {
+    display: block;
+    width: min(100%, 390px);
+    height: auto;
+    margin: 0 auto 8px;
+}
