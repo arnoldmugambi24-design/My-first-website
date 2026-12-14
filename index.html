@@ -1,243 +1,472 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arnold's Deals</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#146c43">
+
+    <meta name="description"
+          content="Shop affordable products at Arnold's Deals. Explore electronics, fashion, home, beauty and more.">
+
+    <title>Arnold's Deals | Shop Smart. Save More.</title>
+
+    <!-- CONNECT STYLESHEET -->
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-<header>
-    <h1>Arnold's Deals</h1>
-    <p>Shop Smart. Save More.</p>
-</header>
+    <!-- =================================
+         WEBSITE HEADER
+    ================================== -->
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-    <a href="cart.html">🛒 Cart</a>
-</nav>
+    <header id="home">
 
-<main>
+        <h1>Arnold's Deals</h1>
 
-    <section id="home">
-        <h2>Welcome to Arnold's Deals!</h2>
-        <p>Discover affordable products across many categories.</p>
-    </section>
+        <p>Shop Smart. Save More.</p>
 
-    <section id="categories">
-        <h2>Shop by Category</h2>
-        <p>Electronics | Fashion | Home | Beauty | Baby | Sports</p>
-    </section>
-    <section id="cart">
-    <h2>🛒 My Shopping Cart</h2>
-    <p id="cartCount">Your cart is empty.</p>
-    <div id="cartItems"></div>
-    <h3 id="cartTotal">Total: KSh 0</h3>
-    </section>
-    <section id="products">
-        <h2>Featured Products</h2>
-        <form onsubmit="event.preventDefault(); searchProducts();">
-    <input
-        type="search"
-        id="productSearch"
-        placeholder="Search for products..."
-        enterkeyhint="search"
-        autocomplete="off"
-        oninput="searchProducts()"
-    >
-        </form>
->
-        <div class="product-container">
-        <div class="product">
-    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+    </header>
 
-    <h3>Wireless Headphones</h3>
 
-    <p>Affordable and quality products.</p>
+    <!-- =================================
+         TOP NAVIGATION
+    ================================== -->
 
-    <h3>KSh 1,000</h3>
+    <nav class="main-nav" aria-label="Main menu">
 
-    <button class="buy-button"
-onclick="addToCart('Wireless Headphones', 1000, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500')">
-    🛒 Add to Cart
-    </button>
-        </div>
-        <div class="product">
-    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500" alt="Fashion">
+        <a href="#home">Home</a>
 
-    <h3>Fashion Collection</h3>
+        <a href="#categories">Categories</a>
 
-    <p>Discover affordable fashion items.</p>
+        <a href="#products">Shop</a>
 
-    <h3>Coming Soon</h3>
+        <a href="cart.html">Cart</a>
 
-    <a href="#" class="buy-button">Buy Now</a>
-                              </div>
-        <div class="product">
-    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" alt="Home and Kitchen">
+        <a href="messages.html">Messages</a>
 
-    <h3>Home & Kitchen</h3>
+    </nav>
 
-    <p>Useful products for your home.</p>
 
-    <h3>Coming Soon</h3>
+    <main>
 
-    <a href="#" class="buy-button">Buy Now</a>
-        </div>
+        <!-- =================================
+             WELCOME SECTION
+        ================================== -->
 
-    </div>
-    </section>
+        <section id="welcome">
 
-    <section id="contact">
-    <h2>Contact Us</h2>
-    <p>Have questions about our products? Contact us on WhatsApp.</p>
+            <h2>Welcome to Arnold's Deals!</h2>
 
-    <a href="https://wa.me/254795165606"
-       class="buy-button"
-       target="_blank">
-       Chat with Us on WhatsApp
-    </a>
-    </section>
+            <p>
+                Discover great shopping deals across different
+                categories. Find products you love and shop smart.
+            </p>
 
-</main>
+            <a href="#products" class="btn">
+                Explore Products
+            </a>
 
-<footer>
-    <p>&copy; 2026 Arnold's Deals</p>
-    <p>Product purchases will be completed on Kilimall.</p>
-</footer>
-<script>
-function searchProducts() {
-    let input = document.getElementById("productSearch").value.toLowerCase();
-    let products = document.querySelectorAll(".product");
+        </section>
 
-    products.forEach(function(product) {
-        let name = product.innerText.toLowerCase();
 
-        if (name.includes(input)) {
-            product.style.display = "";
-        } else {
-            product.style.display = "none";
-        }
-    });
-}
-    </script>
-    <script>
-function searchProducts() {
-    let input = document.getElementById("productSearch")
-        .value.toLowerCase().trim();
+        <!-- =================================
+             SEARCH BOX
+        ================================== -->
 
-    let products = document.querySelectorAll(".product");
+        <section id="search">
 
-    products.forEach(function(product) {
-        let name = product.innerText.toLowerCase();
+            <h2>Find What You Need</h2>
 
-        if (name.includes(input)) {
-            product.style.display = "";
-        } else {
-            product.style.display = "none";
-        }
-    });
-}
-        </script>
-    
-<script>
-function addToCart(name, price, image) {
-    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+            <div class="search-container">
 
-    let existing = cart.find(item => item.name === name);
+                <input
+                    type="search"
+                    id="productSearch"
+                    name="productSearch"
+                    placeholder="Search for products..."
+                    enterkeyhint="search"
+                    autocomplete="off"
+                    aria-label="Search products"
+                >
 
-    if (existing) {
-        existing.quantity++;
-    } else {
-        cart.push({
-            name: name,
-            price: price,
-            image: image,
-            quantity: 1
-        });
-    }
+            </div>
 
-    localStorage.setItem("arnoldCart", JSON.stringify(cart));
-    
-    updateCartBadge();
-    
-    alert(name + " added to your cart!");
-}
-    </script>
-    
-<script>
-function addToCart(name, price, image) {
-    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+            <p id="searchMessage"
+               role="status"
+               aria-live="polite">
+            </p>
 
-    let existing = cart.find(item => item.name === name);
+        </section>
 
-    if (existing) {
-        existing.quantity++;
-    } else {
-        cart.push({
-            name: name,
-            price: price,
-            image: image,
-            quantity: 1
-        });
-    }
 
-    localStorage.setItem("arnoldCart", JSON.stringify(cart));
+        <!-- =================================
+             SHOPPING CATEGORIES
+        ================================== -->
 
-    alert(name + " added to your cart!");
-}
-</script>
-<nav class="bottom-nav">
-    <a href="#contact">
-        <span>👤</span>
-        <small>Account</small>
-    </a>
+        <section id="categories">
 
-    <a href="cart.html" class="cart-nav">
-        <span>🛒</span>
-        <small>Cart</small>
-        <b id="cartBadge">0</b>
-    </a>
+            <h2>Shop by Category</h2>
 
-    
-<a href="messages.html">
-    <span>💬</span>
-    <small>Messages</small>
-</a>
-    
-    </a>
+            <p>
+                Explore our different shopping departments.
+            </p>
 
-    <a href="#categories">
-        <span>▦</span>
-        <small>Category</small>
-    </a>
+            <div class="category-container">
 
-    <a href="#home">
-        <span>⌂</span>
-        <small>Home</small>
-    </a>
-</nav>
-    
-<script>
-function updateCartBadge() {
-    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+                <a href="#electronics" class="category-card">
+                    <span>📱</span>
+                    <p>Electronics</p>
+                </a>
 
-    let totalItems = cart.reduce(function(total, item) {
-        return total + item.quantity;
-    }, 0);
+                <a href="#fashion" class="category-card">
+                    <span>👕</span>
+                    <p>Fashion</p>
+                </a>
 
-    document.getElementById("cartBadge").textContent = totalItems;
-}
+                <a href="#home-kitchen" class="category-card">
+                    <span>🏠</span>
+                    <p>Home & Kitchen</p>
+                </a>
 
-updateCartBadge();
-            </script>
-    
+                <a href="#beauty" class="category-card">
+                    <span>💄</span>
+                    <p>Beauty & Personal Care</p>
+                </a>
+
+                <a href="#baby-toys" class="category-card">
+                    <span>🧸</span>
+                    <p>Baby & Toys</p>
+                </a>
+
+                <a href="#sports" class="category-card">
+                    <span>⚽</span>
+                    <p>Sports & Outdoors</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PRODUCT COLLECTION
+        ================================== -->
+
+        <section id="products">
+
+            <h2>Our Products</h2>
+
+            <p>
+                Browse our growing collection of shopping deals.
+            </p>
+
+            <div class="product-container">
+
+
+                <!-- ELECTRONICS -->
+
+                <div
+                    class="product-card"
+                    id="electronics"
+                    data-name="Wireless Headphones"
+                    data-category="Electronics"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+                        alt="Wireless headphones"
+                        loading="lazy"
+                    >
+
+                    <h3>Wireless Headphones</h3>
+
+                    <p>Category: Electronics</p>
+
+                    <p class="price">KSh 1,000</p>
+
+                    <p>
+                        Demonstration listing.
+                        This is not a verified Kilimall offer.
+                    </p>
+
+                    <button
+                        type="button"
+                        onclick="addToCart(
+                            'Wireless Headphones',
+                            1000,
+                            'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600'
+                        )"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- FASHION -->
+
+                <div
+                    class="product-card"
+                    id="fashion"
+                    data-name="Fashion Collection"
+                    data-category="Fashion"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+                        alt="Fashion collection"
+                        loading="lazy"
+                    >
+
+                    <h3>Fashion Collection</h3>
+
+                    <p>Category: Fashion</p>
+
+                    <p class="price">Coming Soon</p>
+
+                    <p>
+                        Fashion products will be added soon.
+                    </p>
+
+                </div>
+
+
+                <!-- HOME AND KITCHEN -->
+
+                <div
+                    class="product-card"
+                    id="home-kitchen"
+                    data-name="Home and Kitchen Products"
+                    data-category="Home Kitchen"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600"
+                        alt="Home and kitchen products"
+                        loading="lazy"
+                    >
+
+                    <h3>Home & Kitchen</h3>
+
+                    <p>Category: Home & Kitchen</p>
+
+                    <p class="price">Coming Soon</p>
+
+                    <p>
+                        Home and kitchen products will be added soon.
+                    </p>
+
+                </div>
+
+
+                <!-- BEAUTY -->
+
+                <div
+                    class="product-card"
+                    id="beauty"
+                    data-name="Beauty and Personal Care"
+                    data-category="Beauty"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600"
+                        alt="Beauty products"
+                        loading="lazy"
+                    >
+
+                    <h3>Beauty Products</h3>
+
+                    <p>Category: Beauty & Personal Care</p>
+
+                    <p class="price">Coming Soon</p>
+
+                    <p>
+                        Beauty products will be added soon.
+                    </p>
+
+                </div>
+
+
+                <!-- BABY AND TOYS -->
+
+                <div
+                    class="product-card"
+                    id="baby-toys"
+                    data-name="Baby and Toys"
+                    data-category="Baby Toys"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600"
+                        alt="Toys and games"
+                        loading="lazy"
+                    >
+
+                    <h3>Baby & Toys</h3>
+
+                    <p>Category: Baby & Toys</p>
+
+                    <p class="price">Coming Soon</p>
+
+                    <p>
+                        Baby products and toys will be added soon.
+                    </p>
+
+                </div>
+
+
+                <!-- SPORTS -->
+
+                <div
+                    class="product-card"
+                    id="sports"
+                    data-name="Sports and Outdoor Products"
+                    data-category="Sports Outdoors"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600"
+                        alt="Sports and outdoor activities"
+                        loading="lazy"
+                    >
+
+                    <h3>Sports & Outdoors</h3>
+
+                    <p>Category: Sports & Outdoors</p>
+
+                    <p class="price">Coming Soon</p>
+
+                    <p>
+                        Sports and outdoor products will be added soon.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CONTACT SECTION
+        ================================== -->
+
+        <section id="contact">
+
+            <h2>Contact Arnold's Deals</h2>
+
+            <p>
+                Have a question about a product?
+                Visit our Messages page.
+            </p>
+
+            <a href="messages.html" class="btn">
+                Visit Messages
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Arnold's Deals.
+            All rights reserved.
+        </p>
+
+        <p>Shop Smart. Save More.</p>
+
+    </footer>
+
+
+    <!-- =================================
+         FIVE-ITEM BOTTOM NAVIGATION
+    ================================== -->
+
+    <nav class="bottom-nav"
+         aria-label="Website navigation">
+
+        <a href="index.html#home" class="active">
+
+            <span>🏠</span>
+
+            Home
+
+        </a>
+
+
+        <a href="index.html#categories">
+
+            <span>📂</span>
+
+            Categories
+
+        </a>
+
+
+        <a href="index.html#products">
+
+            <span>🛍️</span>
+
+            Shop
+
+        </a>
+
+
+        <!-- CART WITH AUTOMATIC COUNTER -->
+
+        <a href="cart.html">
+
+            <span class="cart-icon-wrap">
+
+                <span>🛒</span>
+
+                <span
+                    class="cart-count"
+                    id="cartCount"
+                    hidden
+                    aria-label="Cart item count"
+                >0</span>
+
+            </span>
+
+            Cart
+
+        </a>
+
+
+        <a href="messages.html">
+
+            <span>💬</span>
+
+            Messages
+
+        </a>
+
+    </nav>
+
+
+    <!-- =================================
+         CONNECT SHARED JAVASCRIPT
+    ================================== -->
+
+    <script src="app.js"></script>
+
+
 </body>
         </html>
     
