@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Shopping Cart - Arnold's Deals</title>
+    <meta name="theme-color" content="#173f8a">
+    <meta name="description" content="Review the products in your Arnold's Deals shopping cart.">
+    <title>My Shopping Cart | Arnold's Deals</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,36 +18,27 @@
 <main class="cart-page">
     <h2>Shopping Cart</h2>
 
-    <div id="cartItems">
-        <p>Your shopping cart is currently empty.</p>
+    <div id="cartItems" aria-live="polite">
+        <p>Loading your cart...</p>
     </div>
 
-    <div class="cart-summary">
+    <section class="cart-summary" aria-label="Order summary">
         <h3>Order Summary</h3>
-        <p>Subtotal: <span id="cartSubtotal">KSh 0</span></p>
-        <h3>Total: <span id="cartTotal">KSh 0</span></h3>
-        <button disabled>Proceed to Checkout</button>
-    </div>
+        <p><span>Subtotal</span><strong id="cartSubtotal">KSh 0</strong></p>
+        <p class="cart-total"><span>Total</span><strong id="cartTotal">KSh 0</strong></p>
+        <button class="checkout-btn" id="checkoutButton" type="button" disabled>
+            Checkout coming soon
+        </button>
+        <p id="checkoutNote">Checkout will be enabled after a secure ordering and payment process is set up.</p>
+    </section>
 
-    <a href="index.html">← Continue Shopping</a>
+    <a class="continue-shopping" href="index.html#products">← Continue Shopping</a>
 </main>
 
-<nav class="bottom-nav">
-    <a href="index.html">
-        <span>🏠</span>
-        <small>Home</small>
-    </a>
-
-    <a href="index.html#categories">
-        <span>▦</span>
-        <small>Categories</small>
-    </a>
-
-    <a href="index.html#products">
-        <span>🛍️</span>
-        <small>Shop</small>
-    </a>
-
+<nav class="bottom-nav" aria-label="Website navigation">
+    <a href="index.html"><span>🏠</span><small>Home</small></a>
+    <a href="index.html#categories"><span>▦</span><small>Categories</small></a>
+    <a href="index.html#products"><span>🛍️</span><small>Shop</small></a>
     <a href="cart.html" class="active">
         <span class="cart-icon-wrap">
             <span>🛒</span>
@@ -53,79 +46,134 @@
         </span>
         <small>Cart</small>
     </a>
-
-    <a href="messages.html">
-        <span>💬</span>
-        <small>Messages</small>
-    </a>
+    <a href="messages.html"><span>💬</span><small>Messages</small></a>
 </nav>
 
 <script src="app.js"></script>
-
 <script>
-function displayCart() {
-    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
-    let cartItems = document.getElementById("cartItems");
-    let subtotal = 0;
+(function () {
+    "use strict";
 
-    cartItems.innerHTML = "";
+    const itemsContainer = document.getElementById("cartItems");
+    const subtotalElement = document.getElementById("cartSubtotal");
+    const totalElement = document.getElementById("cartTotal");
 
-    if (cart.length === 0) {
-        cartItems.innerHTML = "<p>Your shopping cart is empty.</p>";
+    function formatMoney(amount) {
+        return "KSh " + amount.toLocaleString("en-KE", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        });
     }
 
-    cart.forEach((item, index) => {
-        subtotal += Number(item.price) * Number(item.quantity);
+    function renderCart() {
+        const cart = window.getArnoldCart();
+        itemsContainer.replaceChildren();
 
-        cartItems.innerHTML += `
-            <div class="cart-item">
-                <img src="${item.image}" width="90" alt="${item.name}">
-                <h3>${item.name}</h3>
-                <p>KSh ${item.price}</p>
-                <p>Quantity: ${item.quantity}</p>
-                <button onclick="changeQuantity(${index}, -1)">−</button>
-                <button onclick="changeQuantity(${index}, 1)">+</button>
-                <button onclick="removeItem(${index})">Remove</button>
-            </div>
-        `;
-    });
+        if (cart.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.textContent = "Your shopping cart is empty. Browse the store to add products.";
+            itemsContainer.appendChild(emptyMessage);
+        }
 
-    document.getElementById("cartSubtotal").textContent =
-        "KSh " + subtotal.toLocaleString("en-KE");
+        let subtotal = 0;
 
-    document.getElementById("cartTotal").textContent =
-        "KSh " + subtotal.toLocaleString("en-KE");
+        cart.forEach(function (item, index) {
+            const price = Number(item.price);
+            const quantity = Number(item.quantity);
+            subtotal += price * quantity;
 
-    updateCartCount();
-}
+            const card = document.createElement("article");
+            card.className = "cart-item";
 
-function changeQuantity(index, amount) {
-    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
+            if (item.image) {
+                const image = document.createElement("img");
+                image.src = item.image;
+                image.alt = item.name;
+                image.loading = "lazy";
+                image.onerror = function () {
+                    image.hidden = true;
+                };
+                card.appendChild(image);
+            }
 
-    if (!cart[index]) return;
+            const info = document.createElement("div");
+            info.className = "cart-item-info";
 
-    cart[index].quantity += amount;
+            const name = document.createElement("h3");
+            name.textContent = item.name;
 
-    if (cart[index].quantity <= 0) {
+            const unitPrice = document.createElement("p");
+            unitPrice.textContent = formatMoney(price) + " each";
+
+            const lineTotal = document.createElement("p");
+            lineTotal.textContent = "Item total: " + formatMoney(price * quantity);
+
+            const controls = document.createElement("div");
+            controls.className = "quantity-controls";
+
+            const decrease = document.createElement("button");
+            decrease.type = "button";
+            decrease.textContent = "−";
+            decrease.setAttribute("aria-label", "Decrease quantity of " + item.name);
+            decrease.addEventListener("click", function () {
+                changeQuantity(index, -1);
+            });
+
+            const quantityText = document.createElement("span");
+            quantityText.textContent = "Qty: " + quantity;
+
+            const increase = document.createElement("button");
+            increase.type = "button";
+            increase.textContent = "+";
+            increase.setAttribute("aria-label", "Increase quantity of " + item.name);
+            increase.addEventListener("click", function () {
+                changeQuantity(index, 1);
+            });
+
+            controls.append(decrease, quantityText, increase);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-btn";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", function () {
+                removeItem(index);
+            });
+
+            info.append(name, unitPrice, lineTotal, controls, remove);
+            card.appendChild(info);
+            itemsContainer.appendChild(card);
+        });
+
+        subtotalElement.textContent = formatMoney(subtotal);
+        totalElement.textContent = formatMoney(subtotal);
+        window.updateCartCount();
+    }
+
+    function changeQuantity(index, change) {
+        const cart = window.getArnoldCart();
+        if (!cart[index]) return;
+
+        cart[index].quantity = Number(cart[index].quantity) + change;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+
+        if (window.saveArnoldCart(cart)) renderCart();
+    }
+
+    function removeItem(index) {
+        const cart = window.getArnoldCart();
+        if (!cart[index]) return;
+
         cart.splice(index, 1);
+        if (window.saveArnoldCart(cart)) renderCart();
     }
 
-    localStorage.setItem("arnoldCart", JSON.stringify(cart));
-    displayCart();
-}
-
-function removeItem(index) {
-    let cart = JSON.parse(localStorage.getItem("arnoldCart")) || [];
-
-    cart.splice(index, 1);
-
-    localStorage.setItem("arnoldCart", JSON.stringify(cart));
-    displayCart();
-}
-
-displayCart();
+    renderCart();
+})();
 </script>
 
 </body>
-            </html>
-    
+</html>
