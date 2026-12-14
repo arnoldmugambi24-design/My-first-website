@@ -555,3 +555,312 @@ footer {
     display: none;
    }
    
+/* =========================================
+   ARNOLD'S DEALS — COLOURFUL DESIGN UPGRADE
+========================================= */
+
+:root {
+    --primary: #173f8a;
+    --primary-dark: #102f68;
+    --accent: #f05a28;
+    --background: #fff7ef;
+    --white: #ffffff;
+    --text: #202638;
+    --muted: #586174;
+    --border: #eadfd5;
+    --danger: #d92d36;
+}
+
+/* GENERAL TEXT AND BACKGROUND */
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #173f8a, #315fbd, #f05a28);
+    padding: 28px 16px;
+}
+
+header h1 {
+    font-size: 34px;
+    font-weight: 800;
+}
+
+header p {
+    font-size: 17px;
+}
+
+/* TOP NAVIGATION */
+
+.main-nav a {
+    font-size: 16px;
+    color: #173f8a;
+}
+
+/* SECTIONS */
+
+section {
+    background: #ffffff;
+    border: 1px solid #eadfd5;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(36,47,74,0.08);
+    padding: 26px 18px;
+}
+
+section h2 {
+    color: #173f8a;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+section p {
+    font-size: 17px;
+}
+
+/* WELCOME SECTION */
+
+#welcome {
+    background: linear-gradient(135deg, #fff0e4, #fff9f3);
+    border: 2px solid #ffd3b8;
+}
+
+#welcome h2 {
+    color: #d94718;
+    font-size: 29px;
+}
+
+/* SEARCH BOX */
+
+#search {
+    background: #f1f5ff;
+    border-color: #d9e4ff;
+}
+
+.search-container {
+    max-width: 700px;
+}
+
+#productSearch {
+    height: 62px;
+    padding: 14px 22px;
+    border: 2px solid #cbd8f2;
+    border-radius: 18px;
+    font-size: 18px;
+    background: #ffffff;
+}
+
+#productSearch:focus {
+    border-color: #f05a28;
+}
+
+/* CATEGORIES */
+
+.category-container,
+.categories-container {
+    gap: 13px;
+}
+
+.category-card {
+    min-height: 112px;
+    padding: 18px 10px;
+    border-radius: 16px;
+    background: #f1f5ff;
+    border: 1px solid #dce5fb;
+    color: #173f8a;
+    font-size: 17px;
+}
+
+.category-card p {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.category-card:nth-child(3n + 2) {
+    background: #fff0e5;
+    border-color: #ffddc8;
+    color: #d94718;
+}
+
+.category-card:nth-child(3n) {
+    background: #eaf8f0;
+    border-color: #ccebd9;
+    color: #126c43;
+}
+
+/* PRODUCT CARDS */
+
+.product-card {
+    border-radius: 16px;
+    border: 1px solid #eadfd5;
+    box-shadow: 0 5px 18px rgba(36,47,74,0.09);
+}
+
+.product-card img {
+    height: 155px;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.product-card p {
+    font-size: 15px;
+}
+
+.product-card .price {
+    color: #168653;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* SHOPPING BUTTONS */
+
+.product-card button,
+.add-to-cart,
+.btn,
+.primary-btn {
+    background: #f05a28;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    min-height: 48px;
+}
+
+.product-card button:hover,
+.add-to-cart:hover,
+.btn:hover,
+.primary-btn:hover {
+    background: #d94718;
+}
+
+/* CART PAGE */
+
+.cart-page,
+.messages-page {
+    background: #ffffff;
+    border: 1px solid #eadfd5;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(36,47,74,0.08);
+}
+
+.cart-page h2,
+.messages-page h2 {
+    color: #173f8a;
+    font-size: 27px;
+}
+
+.cart-item {
+    background: #fffaf6;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.cart-item h3 {
+    font-size: 17px;
+}
+
+.cart-item p {
+    font-size: 16px;
+}
+
+.cart-summary {
+    background: #fff5ed;
+    border: 1px solid #ffddc8;
+    border-radius: 15px;
+    padding: 19px;
+}
+
+.cart-summary h3 {
+    color: #173f8a;
+    font-size: 20px;
+}
+
+/* MESSAGES */
+
+.message-card {
+    border-radius: 15px;
+    padding: 18px;
+    background: #f1f5ff;
+}
+
+.message-card h3 {
+    color: #173f8a;
+    font-size: 19px;
+}
+
+.message-card p {
+    color: #202638;
+    font-size: 16px;
+}
+
+.message-card:nth-of-type(2) {
+    background: #fff5ed;
+}
+
+.message-card:nth-of-type(3) {
+    background: #effaf3;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    background: #ffffff;
+    box-shadow: 0 -4px 16px rgba(36,47,74,0.12);
+}
+
+.bottom-nav a {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bottom-nav a span {
+    font-size: 23px;
+}
+
+.bottom-nav a.active {
+    color: #d94718;
+}
+
+/* CART COUNTER */
+
+.bottom-nav .cart-count {
+    background: #d92d36;
+    color: #ffffff;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    font-size: 15px;
+    color: #586174;
+}
+
+/* TABLET AND DESKTOP */
+
+@media (min-width: 700px) {
+    .product-card img {
+        height: 205px;
+    }
+
+    .bottom-nav a {
+        font-size: 14px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f05a28;
+    outline-offset: 3px;
+           }
+       
