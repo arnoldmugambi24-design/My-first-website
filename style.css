@@ -298,3 +298,23 @@ body {
     padding-bottom: 85px;
     }
     
+.main-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.main-nav a.active {
+    color: #16a34a;
+    }
+    
