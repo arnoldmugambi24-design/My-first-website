@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-labelledby="title desc">
+<title id="title">Arnold's Deals</title><desc id="desc">Shopping bag logo with Arnold's Deals wordmark in blue, orange and green.</desc>
+<g transform="translate(24 18)">
+<path d="M34 70h174l-15 128H49L34 70Z" fill="#173f8a" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M83 76V55c0-25 17-43 38-43s38 18 38 43v21" fill="none" stroke="#f05a28" stroke-width="13" stroke-linecap="round"/>
+<path d="m67 119 34 28 61-58" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 178h144l-3 20H52Z" fill="#168653"/>
+</g>
+<text x="245" y="112" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" fill="#173f8a">ARNOLD'S</text>
+<text x="245" y="184" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" fill="#f05a28">DEALS</text>
+<path d="M247 204h405" stroke="#168653" stroke-width="9" stroke-linecap="round"/>
+</svg>
