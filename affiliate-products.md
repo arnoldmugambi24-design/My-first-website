@@ -51,7 +51,7 @@ For each product, add:
 - Category: Electronics — Smartwatches & Wearables
 - Description: Bluetooth calling, health monitor, fitness bracelet, scroll button.
 - Price: Not checked
-- Affiliate link: https://www.kilimall.co.ke/listing/2514880?source=productDetails-share&cpsShareAsset=afe3020c6e5242149a831f01c513c31c&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
+- Affiliate link: https://www.kilimall.co.ke/listing/2514880?source=productDetails-share&cpsShareAsset=187a3ee68a31439d976467a0b3204405&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=kili_affiliate_products
 
 
 ## Professional Hair Trimmer
