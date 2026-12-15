@@ -52,3 +52,10 @@ For each product, add:
 - Description: Bluetooth calling, health monitor, fitness bracelet, scroll button.
 - Price: Not checked
 - Affiliate link: https://www.kilimall.co.ke/listing/2514880?source=productDetails-share&cpsShareAsset=afe3020c6e5242149a831f01c513c31c&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
+
+
+## Professional Hair Trimmer
+- Category: Beauty & Personal Care — Hair Clippers & Trimmers
+- Description: Rechargeable wireless USB electric hair clipper and beard shaver.
+- Price: Not checked
+- Affiliate link: https://www.kilimall.co.ke/listing/1000120453?source=productDetails-share&cpsShareAsset=a62d76d0ff2e45919e2dff55ac37a4bb&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
