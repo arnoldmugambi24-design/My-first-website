@@ -1,69 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Messages - Arnold's Deals</title>
+    <meta name="theme-color" content="#173f8a">
+    <meta name="description" content="Contact Arnold's Deals by email and find answers to common shopping questions.">
+    <title>Messages & Contact - Arnold's Deals</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>💬 Messages</h1>
+    <h1>💬 Messages & Support</h1>
     <p>Arnold's Deals</p>
 </header>
 
 <main class="messages-page">
 
-    <h2>My Messages</h2>
+    <h2>Welcome to Arnold's Deals!</h2>
+    <p>Have a question about a product or a shopping link? Send our support team an email.</p>
 
-    <div class="message-card">
-        <span>📢</span>
+    <section class="message-card" aria-labelledby="email-support-title">
+        <span aria-hidden="true">✉️</span>
         <div>
-            <h3>Welcome to Arnold's Deals!</h3>
-            <p>Thank you for visiting our shopping website.</p>
-            <small>Welcome message</small>
+            <h3 id="email-support-title">Email Customer Support</h3>
+            <p>For product enquiries, website feedback or help finding a product, email us at:</p>
+            <p><a href="mailto:arnoldmugambi24@gmail.com?subject=Arnold%27s%20Deals%20Customer%20Enquiry">arnoldmugambi24@gmail.com</a></p>
+            <p><a class="btn" href="mailto:arnoldmugambi24@gmail.com?subject=Arnold%27s%20Deals%20Customer%20Enquiry">Send us an email</a></p>
+            <small>Your email app will open so you can write and send your message. Replies will arrive in the email inbox you use.</small>
         </div>
-    </div>
+    </section>
 
-    <div class="message-card">
-        <span>🛍️</span>
+    <section class="message-card">
+        <span aria-hidden="true">🛍️</span>
         <div>
-            <h3>Shopping Updates</h3>
-            <p>Check our website for new products and offers.</p>
-            <small>Shopping notification</small>
+            <h3>Product and Shopping Questions</h3>
+            <p>Include the product name and its Kilimall link in your email so we can understand your enquiry.</p>
         </div>
-    </div>
+    </section>
 
-    <div class="message-card">
-        <span>📦</span>
+    <section class="message-card">
+        <span aria-hidden="true">📦</span>
         <div>
-            <h3>Order Updates</h3>
-            <p>Your order notifications will appear here when available.</p>
-            <small>Order information</small>
+            <h3>Orders, Payments and Delivery</h3>
+            <p>Purchases are completed on Kilimall, not on this website. For order status, payment, delivery, cancellations or returns, use your Kilimall account and Kilimall customer support.</p>
         </div>
-    </div>
+    </section>
+
+    <section class="message-card">
+        <span aria-hidden="true">ℹ️</span>
+        <div>
+            <h3>Important Information</h3>
+            <p>This page provides an email contact link; it is not a live chat or an on-site inbox. Do not email passwords, payment PINs or other sensitive information.</p>
+        </div>
+    </section>
 
 </main>
 
-<nav class="bottom-nav">
-
+<nav class="bottom-nav" aria-label="Website navigation">
     <a href="index.html">
         <span>🏠</span>
         <small>Home</small>
     </a>
-
     <a href="index.html#categories">
         <span>▦</span>
         <small>Categories</small>
     </a>
-
     <a href="index.html#products">
         <span>🛍️</span>
         <small>Shop</small>
     </a>
-
     <a href="cart.html">
         <span class="cart-icon-wrap">
             <span>🛒</span>
@@ -71,16 +77,13 @@
         </span>
         <small>Cart</small>
     </a>
-
-    <a href="messages.html" class="active">
+    <a href="messages.html" class="active" aria-current="page">
         <span>💬</span>
         <small>Messages</small>
     </a>
-
 </nav>
 
 <script src="app.js"></script>
 
 </body>
-    </html>
-    
+</html>
