@@ -56,7 +56,7 @@
             notification.setAttribute("aria-live", "polite");
             notification.style.cssText =
                 "position:fixed;top:15px;left:10px;right:10px;z-index:2000;" +
-                "padding:14px;background:#173f8a;color:white;text-align:center;" +
+                "padding:14px;background:linear-gradient(120deg,#d94718,#f05a28,#ff9f1c);color:white;text-align:center;" +
                 "border-radius:10px;font-weight:bold;box-shadow:0 3px 12px rgba(0,0,0,.2)";
             document.body.appendChild(notification);
         }
