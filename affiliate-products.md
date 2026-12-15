@@ -15,11 +15,11 @@ For each product, add:
 ## Products to add
 
 ### Product 1
-- **Product name:**
-- **Category:**
-- **Price:**
-- **Kilimall affiliate link:**
-- **Image link:**
+- **Product name:** Sports Earphones Wireless Headphones Bluetooth 5.2 Neckband Earphones — magnetic, sweatproof, in-ear
+- **Category:** Electronics — Audio & Earphones
+- **Price:** KSh 329 (checked 15 December 2026; may change)
+- **Kilimall affiliate link:** https://www.kilimall.co.ke/listing/2988423?source=productDetails-share&cpsShareAsset=a6c658bde3484ab3aab46daa5d8a8531&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
+- **Image link:** Not added yet
 
 ### Product 2
 - **Product name:**
@@ -37,4 +37,4 @@ For each product, add:
 
 ---
 
-**Important:** Only add the public product affiliate URLs. Do not add your Kilimall password, login details, private dashboard URLs, payment details, or verification codes. Links added here are in the website repository; do not treat them as private.
+**Important:** Only add public product affiliate URLs. Do not add your Kilimall password, login details, private dashboard URLs, payment details, or verification codes. Links added here are in the website repository; do not treat them as private.
