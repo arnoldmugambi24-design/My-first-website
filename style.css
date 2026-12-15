@@ -873,3 +873,131 @@ header .brand-logo {
     height: auto;
     margin: 0 auto 8px;
 }
+
+
+/* RESTORED ARNOLD'S DEALS ORANGE LOOK */
+:root {
+    --primary: #f05a28;
+    --primary-dark: #d94718;
+    --accent: #ff9f1c;
+    --background: #fff7ef;
+    --text: #202638;
+    --muted: #586174;
+    --border: #f3d7c5;
+    --danger: #d92d36;
+}
+
+header {
+    background: linear-gradient(120deg, #d94718, #f05a28, #ff9f1c);
+    color: #ffffff;
+}
+
+.main-nav a,
+section h2,
+.cart-page h2,
+.cart-page h3,
+.messages-page h2 {
+    color: #d94718;
+}
+
+#welcome {
+    background: linear-gradient(135deg, #fff0e4, #fff9f3);
+    border: 2px solid #ffd3b8;
+}
+
+#welcome h2 { color: #d94718; }
+
+#search {
+    background: #fff1e6;
+    border-color: #ffd7bd;
+}
+
+#productSearch {
+    height: 62px;
+    padding: 14px 22px;
+    border: 2px solid #ffd0b3;
+    border-radius: 22px;
+    background: #ffffff;
+    font-size: 18px;
+    box-shadow: 0 4px 14px rgba(217,71,24,.10);
+}
+
+#productSearch:focus {
+    border-color: #f05a28;
+    box-shadow: 0 0 0 4px rgba(240,90,40,.13);
+}
+
+.category-card {
+    background: #fff1e6;
+    border-color: #ffd7bd;
+    color: #c83f16;
+}
+
+.category-card:nth-child(3n + 2) {
+    background: #fff7df;
+    border-color: #ffe6a6;
+    color: #9b5a00;
+}
+
+.category-card:nth-child(3n) {
+    background: #effaf3;
+    border-color: #ccebd9;
+    color: #126c43;
+}
+
+.product-card button, .add-to-cart, .btn, .primary-btn {
+    background: linear-gradient(120deg, #f05a28, #ff8a00);
+    color: #ffffff;
+}
+
+.product-card button:hover, .add-to-cart:hover, .btn:hover, .primary-btn:hover {
+    background: #d94718;
+}
+
+.messages-page .message-card:nth-of-type(1) {
+    background: #fff1e6;
+    border: 1px solid #ffd2b8;
+}
+.messages-page .message-card:nth-of-type(2) {
+    background: #fff7df;
+    border: 1px solid #ffe6a6;
+}
+.messages-page .message-card:nth-of-type(3) {
+    background: #effaf3;
+    border: 1px solid #ccebd9;
+}
+.messages-page .message-card:nth-of-type(4) {
+    background: #f1f5ff;
+    border: 1px solid #d9e4ff;
+}
+.messages-page .message-card h3 { color: #c84317; }
+
+.cart-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.bottom-nav .cart-count {
+    position: absolute;
+    top: -9px;
+    right: -12px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #d92d36;
+    color: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+.bottom-nav .cart-count[hidden] { display: none; }
+.bottom-nav a.active { color: #d94718; }
+
+@media (min-width: 700px) {
+    .product-card img { height: 205px; }
+}
