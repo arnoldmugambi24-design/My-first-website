@@ -59,3 +59,10 @@ For each product, add:
 - Description: Rechargeable wireless USB electric hair clipper and beard shaver.
 - Price: Not checked
 - Affiliate link: https://www.kilimall.co.ke/listing/1000120453?source=productDetails-share&cpsShareAsset=a62d76d0ff2e45919e2dff55ac37a4bb&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
+
+
+## i16Pro Max Smartphone
+- Category: Electronics — Smartphones
+- Description: 6.9-inch HD+ 4G smartphone, 4000mAh battery, 16MP camera, dual SIM, 6GB+128GB.
+- Price: Not checked
+- Affiliate link: https://www.kilimall.co.ke/listing/1002083617?source=productDetails-share&cpsShareAsset=239114bdc1554c6bb67150fa9acebabb&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
