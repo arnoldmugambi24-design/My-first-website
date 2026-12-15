@@ -61,3 +61,14 @@
   .message-card { gap: 11px; padding: 15px; }
   .message-card > span { flex-basis: 40px; width: 40px; height: 40px; }
 }
+
+
+/* Saved deals — matched to the existing orange storefront */
+.save-deal{border:1px solid #ef7845;background:#fff4ed;color:#b94e1b;border-radius:7px;padding:9px 11px;font-size:10px;font-weight:800;cursor:pointer;margin-right:6px}
+.saved-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#ef7845;color:#fff;font-size:10px}
+.saved-page{max-width:900px;margin:34px auto 60px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.saved-page h1{color:var(--navy);margin:0 0 8px}.saved-deals{display:grid;gap:12px;margin:24px 0}
+.saved-deal-card{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px;border:1px solid #ffddc8;border-radius:14px;background:#fff5ed}
+.saved-deal-card h3{margin:0;color:var(--navy);font-size:15px}.saved-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.saved-empty{padding:20px;border-radius:12px;background:#fff5ed;color:var(--ink)}
+@media(max-width:640px){.saved-page{margin:16px 14px 35px;padding:18px 14px}.saved-deal-card{align-items:flex-start;flex-direction:column}.save-deal{margin-bottom:7px}}
