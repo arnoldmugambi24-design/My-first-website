@@ -22,11 +22,11 @@ For each product, add:
 - **Image link:** Not added yet
 
 ### Product 2
-- **Product name:**
-- **Category:**
-- **Price:**
-- **Kilimall affiliate link:**
-- **Image link:**
+- **Product name:** 5G Mobile WiFi Router — 433Mbps WiFi 5, portable pocket hotspot, 4400mAh battery, SIM card slot
+- **Category:** Electronics — Networking & Wi-Fi
+- **Price:** Not checked
+- **Kilimall affiliate link:** https://www.kilimall.co.ke/listing/1000256237?source=productDetails-share&cpsShareAsset=5a81c5c933f841fb97f66c55ef6037a3&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
+- **Image link:** Not added yet
 
 ### Product 3
 - **Product name:**
