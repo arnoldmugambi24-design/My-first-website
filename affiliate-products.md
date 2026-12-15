@@ -35,6 +35,13 @@ For each product, add:
 - **Kilimall affiliate link:** https://www.kilimall.co.ke/listing/1001475215?source=productDetails-share&cpsShareAsset=8f3baad4fe9946bc9f97214ce720d845&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=kili_affiliate_products
 - **Image link:** Not added yet
 
+### Product 4
+- **Product name:** 180% Density 13x4 Lace Frontal Pixie Curly Human Hair Wig — 12A Colored Water Wave, Raw Burmese Bouncy Curly
+- **Category:** Beauty & Personal Care — Wigs & Hair
+- **Price:** Not checked
+- **Kilimall affiliate link:** https://www.kilimall.co.ke/listing/1001217393?source=productDetails-share&cpsShareAsset=cbfce62a52034ecf94c5cd1b8fb0ec07&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
+- **Image link:** Not added yet
+
 ---
 
 **Important:** Only add public product affiliate URLs. Do not add your Kilimall password, login details, private dashboard URLs, payment details, or verification codes. Links added here are in the website repository; do not treat them as private.
