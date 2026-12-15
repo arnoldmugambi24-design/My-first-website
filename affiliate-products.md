@@ -29,11 +29,11 @@ For each product, add:
 - **Image link:** Not added yet
 
 ### Product 3
-- **Product name:**
-- **Category:**
-- **Price:**
-- **Kilimall affiliate link:**
-- **Image link:**
+- **Product name:** New Auto Focus 4K HD 1920×1080P Portable Projector — Android 11, Bluetooth 5.4, built-in 5W HiFi speaker
+- **Category:** Electronics — Projectors & Home Entertainment
+- **Price:** Not checked
+- **Kilimall affiliate link:** https://www.kilimall.co.ke/listing/1001475215?source=productDetails-share&cpsShareAsset=8f3baad4fe9946bc9f97214ce720d845&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=kili_affiliate_products
+- **Image link:** Not added yet
 
 ---
 
