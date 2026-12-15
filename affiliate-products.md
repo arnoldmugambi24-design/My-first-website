@@ -45,3 +45,10 @@ For each product, add:
 ---
 
 **Important:** Only add public product affiliate URLs. Do not add your Kilimall password, login details, private dashboard URLs, payment details, or verification codes. Links added here are in the website repository; do not treat them as private.
+
+
+## i8 / i9 Pro Max Smartwatch
+- Category: Electronics — Smartwatches & Wearables
+- Description: Bluetooth calling, health monitor, fitness bracelet, scroll button.
+- Price: Not checked
+- Affiliate link: https://www.kilimall.co.ke/listing/2514880?source=productDetails-share&cpsShareAsset=afe3020c6e5242149a831f01c513c31c&internalLatestTrafficSourceModule=share&internalLatestTrafficSourceType=productShare&internalLatestTrafficSourcePage=affiliateShareHistory
